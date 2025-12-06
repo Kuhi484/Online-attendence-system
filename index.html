@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Student Attendance - Teacher Panel</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    <!-- Your custom styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <h2>Teacher Panel</h2>
+        <ul>
+            <li data-section="dashboard-section">Dashboard</li>
+            <li data-section="add-student-section">Add Student</li>
+            <li data-section="mark-attendance-section">Mark Attendance</li>
+            <li data-section="reports-section">Reports (Daily / Monthly)</li>
+            <li id="logout-btn">Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header>
+            <h2 id="section-title">Dashboard</h2>
+            <span id="teacher-name">Welcome, Teacher</span>
+        </header>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-section">
+            <h3>Overview</h3>
+
+            <div class="cards">
+                <div class="card" id="card-total-classes">
+                    <h4>Total Classes</h4>
+                    <p><span id="total-classes">0</span></p>
+                </div>
+
+                <div class="card" id="card-total-students">
+                    <h4>Total Students</h4>
+                    <p><span id="total-students">0</span></p>
+                </div>
+
+                <div class="card" id="card-today-present">
+                    <h4>Today Present</h4>
+                    <p><span id="today-present">0</span></p>
+                </div>
+
+                <div class="card" id="card-today-absent">
+                    <h4>Today Absent</h4>
+                    <p><span id="today-absent">0</span></p>
+                </div>
+            </div>
+
+            <!-- Attendance Chart Placeholder (Vanilla JS will draw the chart later) -->
+            <div class="chart-container">
+                <h3>Attendance Overview Chart</h3>
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- ADD STUDENT SECTION -->
+        <section id="add-student-section" style="display:none;">
+            <h3>Add New Student</h3>
+
+            <form id="add-student-form">
+                <div>
+                    <label for="student-name">Student Name:</label>
+                    <input type="text" id="student-name" name="student_name" required>
+                </div>
+
+                <div>
+                    <label for="father-name">Father's Name:</label>
+                    <input type="text" id="father-name" name="father_name" required>
+                </div>
+
+                <div>
+                    <label for="phone-number">Phone Number:</label>
+                    <input type="tel" id="phone-number" name="phone_number" required>
+                </div>
+
+                <div>
+                    <label for="course-name">Course Name:</label>
+                    <input type="text" id="course-name" name="course_name" required>
+                </div>
+
+                <div>
+                    <label for="semester">Semester:</label>
+                    <select id="semester" name="semester" required>
+                        <option value="">Select Semester</option>
+                        <option value="1">1st Semester</option>
+                        <option value="2">2nd Semester</option>
+                        <option value="3">3rd Semester</option>
+                        <option value="4">4th Semester</option>
+                        <option value="5">5th Semester</option>
+                        <option value="6">6th Semester</option>
+                    </select>
+                </div>
+
+                <button type="submit">Save Student</button>
+            </form>
+
+            <!-- Student List Table (optional, for checking added students) -->
+            <h4>Student List</h4>
+            <table id="student-table" border="1">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Father Name</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled by Vanilla JS / PHP -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- MARK ATTENDANCE SECTION -->
+        <section id="mark-attendance-section" style="display:none;">
+            <h3>Mark Attendance</h3>
+
+            <form id="attendance-filter-form">
+                <div>
+                    <label for="attendance-date">Date:</label>
+                    <input type="date" id="attendance-date" name="attendance_date" required>
+                </div>
+
+                <div>
+                    <label for="attendance-course">Course:</label>
+                    <input type="text" id="attendance-course" name="attendance_course">
+                </div>
+
+                <div>
+                    <label for="attendance-semester">Semester:</label>
+                    <select id="attendance-semester" name="attendance_semester">
+                        <option value="">All</option>
+                        <option value="1">1st Semester</option>
+                        <option value="2">2nd Semester</option>
+                        <option value="3">3rd Semester</option>
+                        <option value="4">4th Semester</option>
+                        <option value="5">5th Semester</option>
+                        <option value="6">6th Semester</option>
+                    </select>
+                </div>
+
+                <button type="button" id="load-students-for-attendance">
+                    Load Students
+                </button>
+            </form>
+
+            <h4>Student Attendance List</h4>
+            <form id="mark-attendance-form">
+                <table id="attendance-table" border="1">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Semester</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows with radio buttons Present/Absent will be added here by Vanilla JS / PHP -->
+                    </tbody>
+                </table>
+
+                <button type="submit">Save Attendance</button>
+            </form>
+        </section>
+
+        <!-- REPORTS SECTION (DAILY / MONTHLY) -->
+        <section id="reports-section" style="display:none;">
+            <h3>Attendance Reports</h3>
+
+            <!-- Daily Report -->
+            <div id="daily-report">
+                <h4>Daily Report</h4>
+                <form id="daily-report-form">
+                    <label for="report-date">Select Date:</label>
+                    <input type="date" id="report-date" name="report_date" required>
+                    <button type="button" id="generate-daily-report">Generate Daily Report</button>
+                </form>
+
+                <table id="daily-report-table" border="1">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Semester</th>
+                            <th>Status (Present/Absent)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled by Vanilla JS / PHP -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Monthly Report -->
+            <div id="monthly-report">
+                <h4>Monthly Report</h4>
+                <form id="monthly-report-form">
+                    <label for="report-month">Select Month:</label>
+                    <input type="month" id="report-month" name="report_month" required>
+
+                    <label for="report-student">Student (optional):</label>
+                    <input type="text" id="report-student" name="report_student" placeholder="Student Name">
+
+                    <button type="button" id="generate-monthly-report">Generate Monthly Report</button>
+                </form>
+
+                <table id="monthly-report-table" border="1">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Semester</th>
+                            <th>Total Present</th>
+                            <th>Total Absent</th>
+                            <th>Attendance %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filled by Vanilla JS / PHP -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Placeholder for Monthly Attendance Chart (Vanilla JS later) -->
+            <div class="chart-container">
+                <h4>Monthly Attendance Chart</h4>
+                <canvas id="monthlyAttendanceChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Vanilla JS file can be linked here later -->
+<script src="app.js"></script>
+<!-- <script src="app.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
